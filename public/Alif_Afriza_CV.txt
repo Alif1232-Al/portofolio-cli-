@@ -1,0 +1,36 @@
+Alif Afriza
+Mahasiswa Semester 6 Teknik Informatika
+
+Kontak:
+- GitHub: https://github.com/Alif1232-Al
+- LinkedIn: https://www.linkedin.com/in/alif-afriza-973b612a5/
+- Instagram: https://www.instagram.com/popify_dev/
+- WhatsApp: https://wa.me/6285177824235
+- Email: yukikatherina@gmail.com
+
+Ringkasan:
+Mahasiswa semester 6 dengan fokus pada keamanan siber, pengembangan aplikasi web, dan analisis data. Memiliki pengalaman membuat proyek dashboard, otomasi media sosial, dan dataset analitik.
+
+Pendidikan:
+- Semester 6, Teknik Informatika
+- Fokus: cybersecurity, machine learning, sistem terdistribusi
+
+Keahlian Utama:
+- Next.js / React
+- Tailwind CSS
+- Python / Data Science
+- Docker / PostgreSQL
+- Cybersecurity / Ethical Hacking
+
+Proyek Terpilih:
+1. Social Tools by ZA: Platform web otomasi multimedia dan sosial media.
+2. Aplikasi Perhitungan RAB: Dashboard anggaran bangunan otomatis.
+3. Indonesian Social Media Toxicity Dataset: Dataset analisis sentimen dan toksisitas bahasa Indonesia.
+
+Pengalaman Konten:
+- Membuat aplikasi web dengan desain modern dan UX terminal.
+- Membangun sistem dashboard untuk kebutuhan finansial.
+- Mengelola data research dan penyiapan dataset untuk Kaggle.
+
+Tujuan:
+Mengembangkan skill keamanan siber dan data science untuk menciptakan aplikasi yang aman, cerdas, dan dapat diskalakan.
