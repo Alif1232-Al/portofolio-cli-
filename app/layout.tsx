@@ -49,7 +49,7 @@ export const metadata = {
       "Portfolio interaktif Alif Afriza — cybersecurity, web development, dan data science dengan antarmuka terminal Kali Linux.",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
+        url: `${SITE_URL}/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "Alif Afriza — Cybersecurity & Data Science Portfolio",
@@ -61,7 +61,7 @@ export const metadata = {
     title: "Alif Afriza | Portofolio Cybersecurity",
     description:
       "Portfolio interaktif Alif Afriza — cybersecurity, web development, dan data science.",
-    images: [`${SITE_URL}/opengraph-image`],
+    images: [`${SITE_URL}/opengraph-image.png`],
   },
   robots: {
     index: true,
