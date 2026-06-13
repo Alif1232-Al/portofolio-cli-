@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Fira_Sans, JetBrains_Mono } from "next/font/google";
 
-const SITE_URL = "https://alifafriza.dev";
+const SITE_URL = "https://alifafriza.vercel.app";
 
 const firaSans = Fira_Sans({
   subsets: ["latin"],
