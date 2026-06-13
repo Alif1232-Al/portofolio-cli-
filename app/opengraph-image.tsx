@@ -6,7 +6,24 @@ export const alt = "Alif Afriza — Cybersecurity & Data Science Portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+async function loadFont(): Promise<ArrayBuffer | null> {
+  try {
+    const res = await fetch(
+      "https://fonts.gstatic.com/s/jetbrainsmono/v18/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxTOlOV.woff2",
+      { next: { revalidate: 86400 } }
+    );
+    if (res.ok) return res.arrayBuffer();
+  } catch {}
+  return null;
+}
+
 export default async function Image() {
+  const fontData = await loadFont();
+
+  const fonts = fontData
+    ? [{ name: "JetBrains Mono", data: fontData, style: "normal" as const }]
+    : undefined;
+
   return new ImageResponse(
     (
       <div
@@ -16,33 +33,47 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           backgroundColor: "#0a0a0a",
-          fontFamily: "monospace",
+          fontFamily: '"JetBrains Mono", monospace',
           overflow: "hidden",
-          position: "relative",
         }}
       >
-        {/* Scanline overlay */}
+        {/* Grid pattern background */}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background:
-              "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,240,255,0.03) 2px, rgba(0,240,255,0.03) 4px)",
-            pointerEvents: "none",
+            display: "flex",
+            flexDirection: "column",
+            gap: "40px",
+            padding: "40px",
+            opacity: 0.04,
           }}
-        />
+        >
+          {Array.from({ length: 16 }).map((_, i) => (
+            <div
+              key={i}
+              style={{
+                width: "100%",
+                height: "1px",
+                backgroundColor: "#00f0ff",
+              }}
+            />
+          ))}
+        </div>
 
         {/* Terminal window */}
         <div
           style={{
-            margin: "40px",
-            flex: 1,
+            position: "absolute",
+            top: "32px",
+            left: "32px",
+            right: "32px",
+            bottom: "32px",
             display: "flex",
             flexDirection: "column",
-            border: "1px solid rgba(59,73,75,0.4)",
-            borderRadius: "16px",
+            border: "2px solid #1a2a2a",
+            borderRadius: "12px",
             overflow: "hidden",
-            boxShadow: "0 0 60px rgba(0,240,255,0.1), 0 0 120px rgba(123,0,255,0.05)",
           }}
         >
           {/* Title bar */}
@@ -50,49 +81,46 @@ export default async function Image() {
             style={{
               display: "flex",
               alignItems: "center",
-              padding: "14px 20px",
-              backgroundColor: "#161616",
-              borderBottom: "1px solid rgba(59,73,75,0.3)",
-              gap: "10px",
+              padding: "12px 18px",
+              backgroundColor: "#111318",
+              borderBottom: "1px solid #1a2a2a",
+              gap: "8px",
             }}
           >
             <div
               style={{
-                width: "14px",
-                height: "14px",
+                width: "12px",
+                height: "12px",
                 borderRadius: "50%",
                 backgroundColor: "#ff5f56",
-                boxShadow: "0 0 8px rgba(255,95,86,0.5)",
               }}
             />
             <div
               style={{
-                width: "14px",
-                height: "14px",
+                width: "12px",
+                height: "12px",
                 borderRadius: "50%",
                 backgroundColor: "#ffbd2e",
-                boxShadow: "0 0 8px rgba(255,189,46,0.4)",
               }}
             />
             <div
               style={{
-                width: "14px",
-                height: "14px",
+                width: "12px",
+                height: "12px",
                 borderRadius: "50%",
                 backgroundColor: "#27c93f",
-                boxShadow: "0 0 8px rgba(39,201,63,0.4)",
               }}
             />
             <div
               style={{
                 flex: 1,
                 textAlign: "center",
-                color: "#9ca3af",
-                fontSize: "14px",
-                letterSpacing: "0.05em",
+                color: "#555",
+                fontSize: "13px",
+                letterSpacing: "0.1em",
               }}
             >
-              bash — portfolio@kali
+              bash — root@portfolio
             </div>
           </div>
 
@@ -103,26 +131,60 @@ export default async function Image() {
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
-              padding: "40px 50px",
-              gap: "20px",
+              padding: "48px 56px",
+              gap: "24px",
+              backgroundColor: "#0a0a0a",
             }}
           >
-            {/* Prompt line */}
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ color: "#dbfcff", fontSize: "18px" }}>
-                root@portfolio:~$
-              </span>
-              <span style={{ color: "#34d399", fontSize: "18px" }}>whoami</span>
-            </div>
-
-            {/* Name */}
+            {/* Boot text */}
             <div
               style={{
-                fontSize: "72px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+              }}
+            >
+              <div style={{ color: "#555", fontSize: "14px" }}>
+                [ SYSTEM BOOT SEQUENCE INITIATED ]
+              </div>
+              <div style={{ color: "#555", fontSize: "14px" }}>
+                [ OK ] Portfolio OS v1.0 loaded
+              </div>
+            </div>
+
+            {/* Divider */}
+            <div
+              style={{
+                width: "100%",
+                height: "1px",
+                backgroundColor: "#1a2a2a",
+              }}
+            />
+
+            {/* Prompt */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <span style={{ color: "#00f0ff", fontSize: "18px" }}>
+                root@portfolio:~$
+              </span>
+              <span style={{ color: "#34d399", fontSize: "18px" }}>
+                whoami
+              </span>
+            </div>
+
+            {/* Name - big */}
+            <div
+              style={{
+                fontSize: "80px",
                 fontWeight: "bold",
-                color: "#dbfcff",
+                color: "#ffffff",
                 lineHeight: "1",
-                textShadow: "0 0 30px rgba(0,240,255,0.3), 0 0 60px rgba(0,240,255,0.1)",
+                letterSpacing: "-0.02em",
               }}
             >
               ALIF AFRIZA
@@ -133,95 +195,102 @@ export default async function Image() {
               style={{
                 width: "100%",
                 height: "1px",
-                background: "linear-gradient(90deg, rgba(0,240,255,0.4), rgba(123,0,255,0.2), transparent)",
+                background:
+                  "linear-gradient(90deg, #00f0ff, #7b00ff, transparent)",
               }}
             />
 
-            {/* Subtitle */}
+            {/* Tags */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "16px",
-                flexWrap: "wrap",
+                gap: "14px",
               }}
             >
-              <span
+              <div
                 style={{
                   color: "#34d399",
-                  fontSize: "18px",
-                  padding: "6px 16px",
-                  border: "1px solid rgba(52,211,153,0.3)",
+                  fontSize: "16px",
+                  padding: "6px 18px",
+                  border: "1px solid #34d399",
                   borderRadius: "999px",
-                  backgroundColor: "rgba(52,211,153,0.08)",
                 }}
               >
                 Cybersecurity
-              </span>
-              <span
+              </div>
+              <div
                 style={{
-                  color: "#67e8f9",
-                  fontSize: "18px",
-                  padding: "6px 16px",
-                  border: "1px solid rgba(103,232,249,0.3)",
+                  color: "#00f0ff",
+                  fontSize: "16px",
+                  padding: "6px 18px",
+                  border: "1px solid #00f0ff",
                   borderRadius: "999px",
-                  backgroundColor: "rgba(103,232,249,0.08)",
                 }}
               >
                 Web Development
-              </span>
-              <span
+              </div>
+              <div
                 style={{
                   color: "#a78bfa",
-                  fontSize: "18px",
-                  padding: "6px 16px",
-                  border: "1px solid rgba(167,139,250,0.3)",
+                  fontSize: "16px",
+                  padding: "6px 18px",
+                  border: "1px solid #a78bfa",
                   borderRadius: "999px",
-                  backgroundColor: "rgba(167,139,250,0.08)",
                 }}
               >
                 Data Science
-              </span>
+              </div>
             </div>
 
-            {/* Bottom info */}
+            {/* Footer */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
-                marginTop: "8px",
+                marginTop: "4px",
               }}
             >
-              <span style={{ color: "#9ca3af", fontSize: "15px" }}>
+              <span style={{ color: "#555", fontSize: "14px" }}>
                 Semester 6 • Teknik Informatika •
               </span>
-              <span
-                style={{
-                  color: "#dbfcff",
-                  fontSize: "15px",
-                  fontWeight: "600",
-                }}
-              >
-                alifafriza.dev
+              <span style={{ color: "#00f0ff", fontSize: "14px" }}>
+                alifafriza.vercel.app
               </span>
             </div>
           </div>
         </div>
 
-        {/* Corner accent */}
+        {/* Accent glow top-left */}
         <div
           style={{
             position: "absolute",
-            bottom: "0",
-            right: "0",
-            width: "200px",
-            height: "200px",
-            background: "radial-gradient(circle at bottom right, rgba(0,240,255,0.08), transparent 70%)",
+            top: "-100px",
+            left: "-100px",
+            width: "400px",
+            height: "400px",
+            borderRadius: "50%",
+            backgroundColor: "rgba(0, 240, 255, 0.04)",
+          }}
+        />
+        {/* Accent glow bottom-right */}
+        <div
+          style={{
+            position: "absolute",
+            bottom: "-100px",
+            right: "-100px",
+            width: "400px",
+            height: "400px",
+            borderRadius: "50%",
+            backgroundColor: "rgba(123, 0, 255, 0.04)",
           }}
         />
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts,
+    }
   );
 }
